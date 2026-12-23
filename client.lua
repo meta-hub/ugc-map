@@ -1,7 +1,8 @@
--- The game's map as a save shows it (N260), for a base start: the places, the
--- robbery targets' blips, the story's blip types and the fog. In a save start
--- the save has the places and the robbery blips, so only the blip types and the
--- fog; in an empty start nothing.
+-- The game's map as a save shows it (N260), for a Base world (the story script
+-- on a new game): the places, the robbery targets' blips, the story's blip types
+-- and the fog. In Story mode (the bundled save) the save has the places and the
+-- robbery blips, so only the blip types and the fog; in an empty world (the
+-- default script) nothing.
 --
 -- The engine draws the shop and activity blips itself once their places are set
 -- as a save has them (Progress.enablePlaces). It never makes the robbery
@@ -9,15 +10,6 @@
 -- at coordinates with the save's style and sprite (shops.lua, read from a save's
 -- blip pool on 2026-12-22), which Progress.nameRobberyTargets then names after
 -- the robbery location under each.
-
-local ok, start = pcall(Game.start)
-start = ok and start or "save"
-if start == "empty" then
-    Log.info("an empty start: nothing to do")
-    return
-end
--- "shell": a client from before the base start had its name (ADR 0036).
-local base = start == "base" or start == "shell"
 
 local setLabelKey = _UNNAMED.SetBlipLabelKey -- _SET_BLIP_LABEL_KEY (0xDDBB343E2839E45E)
 
@@ -133,21 +125,37 @@ Resource.export("revealFog", function() Thread.spawn(revealFog) end)
 Resource.export("showRobberyTargets", function() return placeRobberyTargets() end)
 Resource.export("enablePlaces", function(_, which) return enablePlaces(which) end)
 
--- The places straight away: the story sets a new game's places up in its first steps, and puts some back after, so
--- they are set again every 2 s for a minute (mod shops popped in late in the tests).
-if base and CONFIG.places then
-    Thread.spawn(function()
-        local total = 0
-        for _ = 1, 30 do
-            total = total + enablePlaces("all")
-            Thread.sleep(2000)
-        end
-        Log.info(("%d places set as a save has them"):format(total))
-    end)
+-- Game.start() raises until the game has picked its start: asked again until it answers.
+local function gameStart()
+    while true do
+        local ok, start = pcall(Game.start)
+        if ok then return start end
+        Thread.sleep(250)
+    end
 end
 
--- The rest once the player is in the world: blips made before that may not take.
 Thread.spawn(function()
+    local start = gameStart()
+    if start.script ~= "story" then
+        Log.info("an empty world: nothing to do")
+        return
+    end
+    local base = start.save == "new"
+
+    -- The places straight away: the story sets a new game's places up in its first steps, and puts some back after,
+    -- so they are set again every 2 s for a minute (mod shops popped in late in the tests).
+    if base and CONFIG.places then
+        Thread.spawn(function()
+            local total = 0
+            for _ = 1, 30 do
+                total = total + enablePlaces("all")
+                Thread.sleep(2000)
+            end
+            Log.info(("%d places set as a save has them"):format(total))
+        end)
+    end
+
+    -- The rest once the player is in the world: blips made before that may not take.
     while true do
         local inWorld, ped = pcall(PLAYER.PlayerPedId)
         if inWorld and ped and ped ~= 0 then break end
