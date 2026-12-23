@@ -1,4 +1,4 @@
--- The game's map as a save shows it (N260), for a shell start: the places, the
+-- The game's map as a save shows it (N260), for a base start: the places, the
 -- robbery targets' blips, the story's blip types and the fog. In a save start
 -- the save has the places and the robbery blips, so only the blip types and the
 -- fog; in an empty start nothing.
@@ -16,7 +16,8 @@ if start == "empty" then
     Log.info("an empty start: nothing to do")
     return
 end
-local shell = start == "shell"
+-- "shell": a client from before the base start had its name (ADR 0036).
+local base = start == "base" or start == "shell"
 
 local setLabelKey = _UNNAMED.SetBlipLabelKey -- _SET_BLIP_LABEL_KEY (0xDDBB343E2839E45E)
 
@@ -134,7 +135,7 @@ Resource.export("enablePlaces", function(_, which) return enablePlaces(which) en
 
 -- The places straight away: the story sets a new game's places up in its first steps, and puts some back after, so
 -- they are set again every 2 s for a minute (mod shops popped in late in the tests).
-if shell and CONFIG.places then
+if base and CONFIG.places then
     Thread.spawn(function()
         local total = 0
         for _ = 1, 30 do
@@ -152,7 +153,7 @@ Thread.spawn(function()
         if inWorld and ped and ped ~= 0 then break end
         Thread.sleep(0) -- every frame: the blips go in as soon as the player is there
     end
-    if shell and CONFIG.robberyTargets then placeRobberyTargets() end
+    if base and CONFIG.robberyTargets then placeRobberyTargets() end
     if CONFIG.blipTypes then
         enableTypes()
         Thread.spawn(function()
