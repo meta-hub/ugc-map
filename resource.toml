@@ -1,6 +1,6 @@
 [resource]
 description = "The game's map as a save shows it: the shop and activity places switched on, the robbery targets with their names, the story's blip types, and the fog lifted. For a shell world (Settings > World); in story mode only the fog and blip types; in an empty world nothing. Edit config.lua to change what it does. Client exports: revealFog, showRobberyTargets, enablePlaces."
-version = "0.1.0"
+version = "0.1.1"
 
 [scripts]
 client = ["config.lua", "client.lua"]
