@@ -1,0 +1,9 @@
+[resource]
+description = "The game's map as a save shows it: the shop and activity places switched on, the robbery targets with their names, the story's blip types, and the fog lifted. For [game] start = \"shell\"; in a save start only the fog and blip types; in an empty start nothing. Edit config.lua to change what it does. Client exports: revealFog, showRobberyTargets, enablePlaces."
+version = "0.1.0"
+
+[scripts]
+client = ["config.lua", "client.lua"]
+
+[imports]
+shops = "shops.lua"

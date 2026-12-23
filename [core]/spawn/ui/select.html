@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:">
+<link rel="stylesheet" href="select.css">
+</head>
+<body>
+<div id="stage" hidden></div>
+
+<div id="map" hidden>
+  <img id="land" src="map.webp" alt="" draggable="false">
+  <div id="dusk"></div>
+  <div id="pins"></div>
+</div>
+
+<main id="panel" hidden>
+  <header>
+    <h1 class="disp" id="heading"></h1>
+    <nav class="glass seg" id="steps" aria-label="Steps">
+      <button type="button" id="to-character">1. Character</button>
+      <button type="button" id="to-spawn">2. Spawn point</button>
+    </nav>
+  </header>
+
+  <div id="character">
+    <section class="glass list" aria-label="Characters">
+      <div class="tools">
+        <input class="fld" id="search" type="text" maxlength="64" autocomplete="off" spellcheck="false" aria-label="Search characters" placeholder="Search, or type a model name">
+        <button type="button" class="sec square" id="random" aria-label="Pick someone at random" title="Pick someone at random"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c5 0 6 10 11 10h4M3 17h3c1.7 0 3-1.2 4-2.8M13.500 9.200C14.500 8 15.500 7 17 7h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
+      </div>
+      <div class="pills" id="groups" role="group" aria-label="Kind of character"></div>
+      <div class="filter">
+        <span class="soft" id="count"></span>
+        <div class="seg" id="sexes" role="group" aria-label="Filter by sex"></div>
+      </div>
+      <ol class="rows" id="list" aria-label="Characters"></ol>
+    </section>
+
+    <aside class="glass detail" aria-label="Your character">
+      <div>
+        <span class="over" id="model-sub"></span>
+        <h2 class="disp" id="model-name"></h2>
+        <span class="soft small" id="model-id"></span>
+      </div>
+      <div class="outfit" id="outfits">
+        <div class="outfit-head"><label for="outfit">Outfit</label><span class="peach" id="outfit-text"></span></div>
+        <div class="outfit-row" id="outfit-row">
+          <button type="button" class="sec square" id="previous" aria-label="Previous outfit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <input type="range" id="outfit" min="1" value="1">
+          <button type="button" class="sec square" id="next" aria-label="Next outfit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <p id="status" role="status"></p>
+      <div class="stack">
+        <button type="button" class="pri" id="done" disabled></button>
+        <button type="button" class="sec" id="again"></button>
+        <button type="button" class="sec" id="cancel">Cancel</button>
+      </div>
+    </aside>
+
+    <p class="hints middle">
+      <span><kbd>↑</kbd><kbd>↓</kbd>Browse</span><span><kbd>←</kbd><kbd>→</kbd>Outfit</span><span><kbd>Drag</kbd>Turn</span><span><kbd>Scroll</kbd>Zoom</span><span><kbd>Enter</kbd><span id="enter"></span></span>
+    </p>
+  </div>
+
+  <div id="spawn" hidden>
+    <section class="glass list short" aria-label="Spawn points">
+      <ol class="rows" id="spots" tabindex="-1" aria-label="Spawn points"></ol>
+    </section>
+    <div class="zoom">
+      <button type="button" class="sec square solid" id="zoom-in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button type="button" class="sec square solid" id="zoom-out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" class="sec square solid" id="whole" aria-label="Show the whole map" title="Show the whole map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    </div>
+    <aside class="glass detail" aria-label="Your spawn point">
+      <div>
+        <span class="over" id="spot-region"></span>
+        <h2 class="disp" id="spot-name"></h2>
+        <p id="spot-about"></p>
+      </div>
+      <div class="stats">
+        <div><span class="soft">Character</span><b id="as-name"></b></div>
+        <div><span class="soft">Outfit</span><b id="as-outfit"></b></div>
+      </div>
+      <div class="stack">
+        <button type="button" class="pri" id="go">Spawn here</button>
+        <button type="button" class="sec" id="back">Change character</button>
+      </div>
+    </aside>
+    <p class="hints left">
+      <span><kbd>↑</kbd><kbd>↓</kbd>Browse</span><span><kbd>Enter</kbd>Spawn</span><span><kbd>Esc</kbd>Back</span>
+    </p>
+  </div>
+</main>
+
+<div id="cover" hidden>
+  <div id="trip" hidden>
+    <span class="over" id="trip-who"></span>
+    <h1 class="disp" id="trip-where"></h1>
+    <div class="bar"><div></div></div>
+  </div>
+</div>
+<script src="models.js"></script>
+<script src="select.js"></script>
+</body>
+</html>

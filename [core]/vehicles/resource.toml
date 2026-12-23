@@ -1,0 +1,9 @@
+[resource]
+description = "Vehicle names, brands and types, and the model key for each"
+version = "0.1.0"
+
+[files]
+public = ["names.lua"] # sets NAMES
+
+[scripts]
+server = ["names.lua", "server.lua"]

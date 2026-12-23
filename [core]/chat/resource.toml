@@ -1,0 +1,14 @@
+[resource]
+description = "Default text chat, with its chat box as a page (T to type). Replace or remove this resource to change how chat works."
+version = "0.2.0"
+
+[[permissions.request]]
+allow = ["command"]
+reason = "Runs the commands players type in chat. A player still needs their own permission for each."
+
+[scripts]
+server = ["server.lua"]
+client = ["client.lua"]
+
+[files]
+ui = ["ui/chat.html", "ui/chat.css", "ui/chat.js"]
