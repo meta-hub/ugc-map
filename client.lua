@@ -1,8 +1,9 @@
 -- The game's map as a save shows it (N260), for a Base world (the story script
--- on a new game): the places, the robbery targets' blips, the story's blip types
--- and the fog. In Story mode (the bundled save) the save has the places and the
--- robbery blips, so only the blip types and the fog; in an empty world (the
--- default script) nothing.
+-- on a new game, its scripts blocked): the places, the robbery targets' blips,
+-- the story's blip types and the fog. With the story's own scripts running (a
+-- save, or a new game unblocked) they set the places and the robbery blips, so
+-- only the blip types and the fog; in an empty world (the default script)
+-- nothing.
 --
 -- The engine draws the shop and activity blips itself once their places are set
 -- as a save has them (Progress.enablePlaces). It never makes the robbery
@@ -140,7 +141,7 @@ Thread.spawn(function()
         Log.info("an empty world: nothing to do")
         return
     end
-    local base = start.save == "new"
+    local base = start.save == "new" and start.block_scripts
 
     -- The places straight away: the story sets a new game's places up in its first steps, and puts some back after,
     -- so they are set again every 2 s for a minute (mod shops popped in late in the tests).
